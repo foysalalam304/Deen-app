@@ -1,5 +1,4 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,7 +16,7 @@ class NotificationService {
 
   static Future<void> init() async {
     tz.initializeTimeZones();
-    tz.setLocalLocation(tz.getLocation(await FlutterTimezone.getLocalTimezone()));
+    tz.setLocalLocation(tz.getLocation(await tz.setLocalLocation(tz.getLocation('Asia/Dhaka'));
     await _n.initialize(const InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       iOS: DarwinInitializationSettings(),
@@ -63,19 +62,19 @@ class NotificationService {
           final name = prayerNames[p];
           final h = pickHadith(p);
           final title = s == 0
-              ? j != null ? '${prayerBn[p]} জামাতের $jOffset মিনিট আগে' : '$name namaz 15 minute pore'
+              ? j != null ? '${prayerBn[p]} à¦œà¦¾à¦®à¦¾à¦¤à§‡à¦° $jOffset à¦®à¦¿à¦¨à¦¿à¦Ÿ à¦†à¦—à§‡' : '$name namaz 15 minute pore'
               : s == 1
                   ? '$name er somoy hoyeche'
-                  : '⏰ $name namaz porenni? Ekhoni porun!';
+                  : 'â° $name namaz porenni? Ekhoni porun!';
           await _n.zonedSchedule(
             _id(d, p, s),
             title,
-            '${h.text}\n— ${h.ref}',
+            '${h.text}\nâ€” ${h.ref}',
             tz.TZDateTime.from(when, tz.local),
             NotificationDetails(
               android: AndroidNotificationDetails(
                 'namaz_alarm', 'Namaz Alarm',
-                styleInformation: BigTextStyleInformation('${h.text}\n— ${h.ref}'),
+                styleInformation: BigTextStyleInformation('${h.text}\nâ€” ${h.ref}'),
                 importance: Importance.max,
                 priority: Priority.high,
                 playSound: true,
