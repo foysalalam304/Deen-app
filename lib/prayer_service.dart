@@ -22,7 +22,7 @@ const prayerNames = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
 /// Returns the 5 prayer times (local time) for the given day.
 List<DateTime> timesFor(City c, DateTime day) {
-  final params = CalculationMethod.karachi();
+  final params = CalculationMethod.karachi.getParameters();
   params.madhab = Madhab.hanafi; // Bangladesh: Hanafi Asr
   final pt = PrayerTimes(
     coordinates: Coordinates(c.lat, c.lng),
