@@ -9,7 +9,6 @@ dependencies:
   adhan_dart: ^1.1.0                  # prayer time calculation (check latest version)
   flutter_local_notifications: ^17.2.0 # scheduled alarms
   timezone: ^0.9.4
-  flutter_timezone: ^2.0.0
   shared_preferences: ^2.2.3
   permission_handler: ^11.3.1          # battery-optimization permission
   share_plus: ^9.0.0                   # "share this app" (free, no server)
