@@ -36,3 +36,9 @@ else:
     g += "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'\n}\n"
     open(grv, 'w', encoding='utf-8').write(g)
 print('Android project configured')
+
+# Some plugins mix Java 11 / Kotlin 1.8 targets. Make this a warning, not an error.
+props = os.path.join(root, 'android/gradle.properties')
+with open(props, 'a', encoding='utf-8') as f:
+    f.write('\nkotlin.jvm.target.validation.mode=warning\n')
+print('gradle.properties updated')
